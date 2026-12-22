@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roemah Senja Coffee — A Place to Pause, A Moment to Remember</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="c:\Project\images\logo.jpg.png">
+<link rel="shortcut icon" href="c:\Project\images\logo.jpg.png">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            dark: '#1A1614',
+                            DEFAULT: '#3E2723',
+                            light: '#4A3228',
+                            muted: '#6D4C41'
+                        },
+                        cream: '#FAF6F0',
+                        beige: '#EADBC8',
+                        senja: {
+                            DEFAULT: '#D97736',
+                            hover: '#C46425',
+                            light: '#F3A66F'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Smooth Animations */
+        @keyframes heroZoom {
+            0% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(28px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-hero-bg {
+            animation: heroZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-600 { animation-delay: 0.6s; }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97736;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E2723;
+        }
+
+        /* Menu Filter Active Tab Indicator */
+        .filter-btn.active {
+            background-color: #3E2723;
+            color: #FAF6F0;
+            border-color: #3E2723;
+            box-shadow: 0 8px 20px -6px rgba(62, 39, 35, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-cream text-coffee-dark font-sans antialiased overflow-x-hidden selection:bg-senja selection:text-white">
+
+    <!-- Navbar Sticky -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3">
+  <img src="c:\Project\images\logo.jpg.png" alt="Logo Roemah Senja Coffee" class="h-10 w-auto object-contain">
+                <div class="flex flex-col">
+                    <span id="nav-brand" class="font-serif font-bold tracking-wider text-lg md:text-xl text-white transition-colors duration-300">ROEMAH SENJA</span>
+                    <span id="nav-sub" class="text-[10px] tracking-[0.28em] uppercase text-beige/90 -mt-1 transition-colors duration-300">- Make You Feel Good -</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm font-medium text-white/90 hover:text-senja transition-colors">Beranda</a>
+                <a href="#about" class="nav-link text-sm font-medium text-white/90 hover:text-senja transition-colors">Tentang</a>
+                <a href="#menu" class="nav-link text-sm font-medium text-white/90 hover:text-senja transition-colors">Menu</a>
+                <a href="#gallery" class="nav-link text-sm font-medium text-white/90 hover:text-senja transition-colors">Galeri</a>
+                <a href="#testimonials" class="nav-link text-sm font-medium text-white/90 hover:text-senja transition-colors">Testimoni</a>
+                <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full bg-senja text-white text-sm font-medium hover:bg-senja-hover transition-all shadow-md hover:shadow-lg">Kontak Kami</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-full text-white hover:bg-white/10 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 mx-auto max-w-md bg-coffee-dark/95 backdrop-blur-lg rounded-2xl p-6 shadow-2xl border border-white/10">
+            <nav class="flex flex-col space-y-4 text-center">
+                <a href="#home" class="mobile-link text-cream hover:text-senja py-2 font-medium transition-colors">Beranda</a>
+                <a href="#about" class="mobile-link text-cream hover:text-senja py-2 font-medium transition-colors">Tentang Kami</a>
+                <a href="#menu" class="mobile-link text-cream hover:text-senja py-2 font-medium transition-colors">Menu</a>
+                <a href="#gallery" class="mobile-link text-cream hover:text-senja py-2 font-medium transition-colors">Galeri</a>
+                <a href="#testimonials" class="mobile-link text-cream hover:text-senja py-2 font-medium transition-colors">Testimoni</a>
+                <a href="#contact" class="mobile-link py-3 rounded-full bg-senja text-white font-medium hover:bg-senja-hover transition-colors">Kontak & Lokasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-coffee-dark">
+        <!-- Background Image with Slow Zoom -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=85" 
+                onerror="this.src='https://placehold.co/1920x1080/3E2723/FAF6F0?text=Roemah+Senja+Coffee'"
+                alt="Suasana Hangat Roemah Senja Coffee" 
+                class="w-full h-full object-cover animate-hero-bg opacity-80"
+            >
+            <!-- Warm Dark Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-coffee-dark/80 via-coffee-dark/55 to-coffee-dark/90"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-coffee-dark/70 via-transparent to-senja/15"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-beige text-xs md:text-sm tracking-widest uppercase mb-8 animate-fade-up">
+                <i data-lucide="sun" class="w-4 h-4 text-senja-light"></i>
+                Warm Coffee • Cozy Space • Golden Hour
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1.15] tracking-tight mb-6 animate-fade-up delay-200">
+                A Place to Pause,<br>
+                <span class="italic font-normal text-beige">A Moment to Remember.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-cream/85 font-light leading-relaxed mb-10 animate-fade-up delay-400">
+                Temukan kehangatan dalam setiap tegukan dan cerita di setiap sudut Roemah Senja Coffee.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up delay-600">
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-full bg-senja hover:bg-senja-hover text-white font-medium transition-all duration-300 shadow-lg hover:shadow-senja/30 flex items-center justify-center gap-2">
+                    Jelajahi Kami
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                    Lihat Menu
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#about" aria-label="Scroll ke bawah" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 hover:text-senja transition-colors animate-bounce">
+            <i data-lucide="chevron-down" class="w-7 h-7"></i>
+        </a>
+    </section>
+
+    <!-- 2. ABOUT US (Tentang Kami) -->
+    <section id="about" class="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-cream relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Image Composition -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-w-md mx-auto lg:mx-0">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" 
+                            onerror="this.src='https://placehold.co/600x750/EADBC8/3E2723?text=Interior+Roemah+Senja'"
+                            alt="Interior Roemah Senja Coffee" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-10 right-0 lg:-right-6 w-56 md:w-64 rounded-2xl overflow-hidden shadow-2xl border-4 border-cream z-20 aspect-square">
+                        <img 
+                            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=85" 
+                            onerror="this.src='https://placehold.co/400x400/3E2723/FAF6F0?text=Barista+Brewing'"
+                            alt="Proses Pembuatan Kopi oleh Barista" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                    </div>
+                    <!-- Decorative Experience Badge -->
+                    <div class="absolute top-8 -left-4 md:-left-8 bg-coffee-dark text-cream p-5 rounded-2xl shadow-xl z-20">
+                        <p class="font-serif text-3xl font-bold text-senja-light">2021</p>
+                        <p class="text-xs tracking-wider uppercase text-beige/80">Est. Story</p>
+                    </div>
+                </div>
+
+                <!-- Storytelling Content -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-[2px] bg-senja"></span>
+                        <span class="text-sm font-semibold tracking-widest uppercase text-senja">Tentang Kami</span>
+                    </div>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-coffee-dark leading-tight">
+                        Cerita di Balik Nama <span class="text-senja italic">Roemah Senja</span>
+                    </h2>
+                    <p class="text-coffee-muted leading-relaxed text-base md:text-lg">
+                        Berawal dari kecintaan sederhana terhadap aroma biji kopi Nusantara dan ketenangan waktu sore, <strong>Roemah Senja Coffee</strong> hadir sebagai ruang singgah yang hangat di tengah hiruk-pikuk keseharian.
+                    </p>
+                    <p class="text-coffee-muted leading-relaxed">
+                        Kata <em>"Roemah"</em> melambangkan kehangatan, penerimaan, dan rasa nyaman seperti pulang. Sementara <em>"Senja"</em> adalah momen transisi paling magis—saat langit memancarkan cahaya jingga keemasan, mengajak setiap orang untuk berhenti sejenak, bernapas lega, dan menikmati percakapan yang bermakna.
+                    </p>
+
+                    <!-- Visi & Misi Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+                        <div class="bg-white p-6 rounded-2xl border border-beige/60 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-beige/60 text-coffee flex items-center justify-center mb-4">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-coffee-dark mb-2">Visi Kami</h3>
+                            <p class="text-sm text-coffee-muted leading-relaxed">
+                                Menjadi rumah kopi pilihan utama yang menghadirkan harmoni antara cita rasa kopi berkualitas, estetika ruang, dan kehangatan komunitas.
+                            </p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-beige/60 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 rounded-xl bg-beige/60 text-coffee flex items-center justify-center mb-4">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-coffee-dark mb-2">Misi Kami</h3>
+                            <p class="text-sm text-coffee-muted leading-relaxed">
+                                Menyajikan seduhan terbaik dari biji pilihan petani lokal, merancang ruang yang nyaman untuk berkarya, serta memberikan pelayanan tulus dari hati.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Company Values -->
+                    <div class="pt-4">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-coffee-dark/70 mb-3">Nilai-Nilai Kami</h4>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-4 py-1.5 rounded-full bg-beige/50 text-coffee-dark text-sm font-medium">Autentik</span>
+                            <span class="px-4 py-1.5 rounded-full bg-beige/50 text-coffee-dark text-sm font-medium">Kehangatan</span>
+                            <span class="px-4 py-1.5 rounded-full bg-beige/50 text-coffee-dark text-sm font-medium">Kualitas Premium</span>
+                            <span class="px-4 py-1.5 rounded-full bg-beige/50 text-coffee-dark text-sm font-medium">Kebersamaan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE MENU (Our Menu) -->
+    <section id="menu" class="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-sm font-semibold tracking-widest uppercase text-senja">Pilihan Menu Kami</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-coffee-dark mt-3 mb-4">Katalog Seduhan & Sajian</h2>
+                <p class="text-coffee-muted leading-relaxed">
+                    Setiap cangkir diracik dengan presisi menggunakan biji kopi pilihan dan bahan segar untuk menemani setiap momen Anda.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="menu-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal">
+                <button data-category="Coffee" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Coffe</button>
+                <button data-category="Black Series" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Black Series</button>
+                <button data-category="Beverages" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Beverages</button>
+                <button data-category="Mocktail" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Mocktail</button>
+                <button data-category="Tea" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Tea</button>
+                <button data-category="Signature" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Signature</button>
+                <button data-category="Main Course and Snack" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-beige text-coffee-dark hover:border-coffee transition-all duration-300">Main Course & Snack</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US (Keunggulan Kami) -->
+    <section class="py-24 md:py-28 px-6 md:px-12 lg:px-20 bg-coffee-dark text-cream relative overflow-hidden">
+        <!-- Subtle Background Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-senja/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-beige/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sm font-semibold tracking-widest uppercase text-senja-light">Mengapa Memilih Kami</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mt-3 mb-4">Keunggulan Roemah Senja</h2>
+                <p class="text-beige/75 leading-relaxed">
+                    Lebih dari sekadar kedai kopi, kami merancang pengalaman menyeluruh yang memanjakan rasa dan menenangkan pikiran.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Advantage 1 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:border-senja/50 hover:bg-white/10 transition-all duration-300 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-senja/20 text-senja-light flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bean" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-3">Biji Kopi Berkualitas</h3>
+                    <p class="text-sm text-beige/75 leading-relaxed">
+                        Menggunakan 100% biji kopi Arabika & Robusta pilihan dari petani lokal Nusantara yang disangrai secara presisi setiap minggunya.
+                    </p>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:border-senja/50 hover:bg-white/10 transition-all duration-300 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-senja/20 text-senja-light flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-3">Suasana Nyaman & Estetik</h3>
+                    <p class="text-sm text-beige/75 leading-relaxed">
+                        Arsitektur bernuansa kayu hangat, pencahayaan lembut ala senja, serta alunan musik kurasi yang menenangkan jiwa.
+                    </p>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:border-senja/50 hover:bg-white/10 transition-all duration-300 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-senja/20 text-senja-light flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smile" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-3">Pelayanan Ramah</h3>
+                    <p class="text-sm text-beige/75 leading-relaxed">
+                        Tim barista kami yang hangat selalu siap merekomendasikan seduhan terbaik yang paling sesuai dengan selera Anda.
+                    </p>
+                </div>
+
+                <!-- Advantage 4 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:border-senja/50 hover:bg-white/10 transition-all duration-300 group reveal lg:col-span-1">
+                    <div class="w-14 h-14 rounded-2xl bg-senja/20 text-senja-light flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="laptop" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-3">Ideal untuk Bekerja & Berkumpul</h3>
+                    <p class="text-sm text-beige/75 leading-relaxed">
+                        Dilengkapi Wi-Fi kencang, colokan di setiap sudut meja, serta area indoor tenang dan outdoor semi-terbuka yang luas.
+                    </p>
+                </div>
+
+                <!-- Advantage 5 -->
+                <div class="bg-gradient-to-br from-senja/25 to-white/5 backdrop-blur-sm border border-senja/30 p-8 rounded-3xl hover:border-senja transition-all duration-300 group reveal md:col-span-2 lg:col-span-2 flex flex-col justify-center">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                        <div class="w-16 h-16 shrink-0 rounded-2xl bg-senja text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                            <i data-lucide="sunset" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-white mb-2">Pengalaman Menikmati Kopi yang Berkesan</h3>
+                            <p class="text-sm md:text-base text-beige/85 leading-relaxed">
+                                Setiap kunjungan bukan hanya soal rasa di lidah, melainkan tentang jeda yang bermakna, tawa bersama sahabat, dan kenangan hangat yang selalu ingin Anda ulangi di Roemah Senja.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY (Our Gallery) -->
+    <section id="gallery" class="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="text-sm font-semibold tracking-widest uppercase text-senja">Portofolio Visual</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-coffee-dark mt-2">Galeri Roemah Senja</h2>
+                </div>
+                <p class="text-coffee-muted max-w-md text-sm md:text-base">
+                    Potret sudut nyaman, dedikasi barista, sajian kopi terbaik, hingga syahdunya suasana sore menuju malam.
+                </p>
+            </div>
+
+            <!-- Masonry-style Responsive Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 reveal">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-coffee-dark/95 backdrop-blur-md p-4 md:p-8">
+        <button id="lightbox-close" aria-label="Tutup Galeri" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <button id="lightbox-prev" aria-label="Foto Sebelumnya" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Preview Galeri" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-beige text-sm md:text-base mt-4 font-serif tracking-wide text-center"></p>
+        </div>
+        <button id="lightbox-next" aria-label="Foto Berikutnya" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- 6. TESTIMONIALS (Testimoni Pelanggan) -->
+    <section id="testimonials" class="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-sm font-semibold tracking-widest uppercase text-senja">Kata Mereka</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-coffee-dark mt-2">Cerita dari Pelanggan</h2>
+            </div>
+
+            <!-- Slider Wrapper -->
+            <div class="relative bg-cream rounded-3xl p-8 sm:p-12 md:p-16 shadow-lg border border-beige/50 reveal">
+                <i data-lucide="quote" class="w-12 h-12 text-senja/20 absolute top-8 left-8"></i>
+
+                <div id="testimonial-container" class="relative min-h-[260px] flex flex-col justify-center items-center text-center transition-opacity duration-500">
+                    <!-- Dynamic Testimonial Content -->
+                </div>
+
+                <!-- Manual Controls -->
+                <div class="flex items-center justify-between mt-8 pt-6 border-t border-beige/60">
+                    <button id="prev-testimonial" aria-label="Testimoni Sebelumnya" class="w-10 h-10 rounded-full bg-white border border-beige hover:bg-coffee-dark hover:text-white hover:border-coffee-dark flex items-center justify-center transition-all">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Dots Indicator -->
+                    <div id="testimonial-dots" class="flex items-center gap-2.5"></div>
+
+                    <button id="next-testimonial" aria-label="Testimoni Berikutnya" class="w-10 h-10 rounded-full bg-white border border-beige hover:bg-coffee-dark hover:text-white hover:border-coffee-dark flex items-center justify-center transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LOCATION & CONTACT (Lokasi & Kontak) -->
+    <section id="contact" class="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-8 reveal">
+                    <div>
+                        <span class="text-sm font-semibold tracking-widest uppercase text-senja">Kunjungi Kami</span>
+                        <h2 class="font-serif text-3xl md:text-5xl font-bold text-coffee-dark mt-2 mb-4">Lokasi & Kontak</h2>
+                        <p class="text-coffee-muted leading-relaxed">
+                            Kami menanti kedatangan Anda untuk menikmati secangkir kopi hangat dan suasana senja yang tenang.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Alamat -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-beige text-senja flex items-center justify-center shadow-sm">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-dark">Alamat</h4>
+                                <p class="text-sm text-coffee-muted mt-0.5">Jl. Talasalapang komp graha asri, Gn. Sari, Kec. Rappocini, Kota Makassar, Sulawesi Selatan</p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-beige text-senja flex items-center justify-center shadow-sm">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-dark">WhatsApp</h4>
+                                <a href="https://wa.me/6285240675936?s=t" target="_blank" rel="noopener" class="text-sm text-coffee-muted hover:text-senja transition-colors mt-0.5 inline-block">+62 852-4067-5936</a>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-beige text-senja flex items-center justify-center shadow-sm">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-dark">Email</h4>
+                                <a href="mailto:halo@roemahsenjacoffee.com" class="text-sm text-coffee-muted hover:text-senja transition-colors mt-0.5 inline-block">halo@roemahsenjacoffee.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-beige text-senja flex items-center justify-center shadow-sm">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-dark">Instagram</h4>
+                                <a href="https://www.instagram.com/roemahsenja_coffee?bqrl=ZnNtd3hwaHVzNXY5" target="_blank" rel="noopener" class="text-sm text-coffee-muted hover:text-senja transition-colors mt-0.5 inline-block">@roemahsenja_coffee</a>
+                            </div>
+                        </div>
+
+                        <!-- Jam Operasional -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 shrink-0 rounded-xl bg-white border border-beige text-senja flex items-center justify-center shadow-sm">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-coffee-dark">Jam Operasional</h4>
+                                <p class="text-sm text-coffee-muted mt-0.5">Setiap Hari: 11.00 — 02.00 WITA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map & Reservation Form -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <!-- Contact / Message Form -->
+                    <form id="contact-form" class="bg-white p-7 sm:p-9 rounded-3xl shadow-md border border-beige/60 space-y-5">
+                        <h3 class="font-serif text-2xl font-bold text-coffee-dark">Kirim Pesan atau Reservasi Meja</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-coffee-muted mb-1.5">Nama Lengkap</label>
+                                <input type="text" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-3 rounded-xl bg-cream border border-beige focus:border-senja focus:ring-2 focus:ring-senja/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-coffee-muted mb-1.5">Email / No. WhatsApp</label>
+                                <input type="text" required placeholder="0812xxxx / email@anda.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-beige focus:border-senja focus:ring-2 focus:ring-senja/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-coffee-muted mb-1.5">Pesan / Kebutuhan</label>
+                            <textarea rows="3" required placeholder="Tulis pertanyaan, saran, atau rencana reservasi Anda..." class="w-full px-4 py-3 rounded-xl bg-cream border border-beige focus:border-senja focus:ring-2 focus:ring-senja/20 outline-none text-sm transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-coffee-dark hover:bg-senja text-white font-medium text-sm transition-all duration-300 shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Kirim Pesan
+                        </button>
+                    </form>
+
+                    <!-- Stylish Map Card Placeholder -->
+                    <div class="rounded-3xl overflow-hidden shadow-md border border-beige/60 h-56 relative group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.src='https://placehold.co/900x300/EADBC8/3E2723?text=Peta+Lokasi+Roemah+Senja'"
+                            alt="Peta Lokasi Roemah Senja Coffee" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-coffee-dark/45 flex items-center justify-center p-4">
+                            <a href="https://maps.app.goo.gl/eu9rWCQYa6SCYutt9" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white text-coffee-dark font-semibold text-sm shadow-xl hover:bg-senja hover:text-white transition-all flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                Buka di Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-coffee-dark text-beige/80 pt-16 pb-8 px-6 md:px-12 lg:px-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-senja text-white flex items-center justify-center">
+                            <i data-lucide="coffee" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif font-bold tracking-wider text-xl text-white">ROEMAH SENJA</span>
+                    </div>
+                    <p class="text-sm text-beige/70 max-w-sm leading-relaxed">
+                        A Place to Pause, A Moment to Remember. Menghadirkan kehangatan dalam setiap tegukan dan cerita di setiap sudut.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-senja transition-colors">Beranda</a></li>
+                        <li><a href="#about" class="hover:text-senja transition-colors">Tentang Kami</a></li>
+                        <li><a href="#menu" class="hover:text-senja transition-colors">Katalog Menu</a></li>
+                        <li><a href="#gallery" class="hover:text-senja transition-colors">Galeri</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase">Ikuti Kami</h4>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" aria-label="Email" class="w-10 h-10 rounded-full bg-white/10 hover:bg-senja text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-beige/60">
+                <p>&copy; 2026 Roemah Senja Coffee. Seluruh hak cipta dilindungi.</p>
+                <p>Dirancang dengan kehangatan &amp; secangkir kopi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] transform translate-y-24 opacity-0 transition-all duration-500 bg-coffee-dark text-white px-6 py-4 rounded-2xl shadow-2xl border border-senja/40 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-senja/20 text-senja-light flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+        </div>
+        <p id="toast-msg" class="text-sm leading-snug">Pesan Anda berhasil terkirim!</p>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // 1. DATA MENU (Mudah Diedit)
+        // ---------------------------------------------------------
+        const menuData = [
+            {
+                name: "Senja Coffee (Aren)",
+                category: "Coffee",
+                price: "Rp 24.000",
+                desc: "Perpaduan espresso house blend, susu creamy, dan gula aren organik racikan khas Roemah Senja.",
+                img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Kopi Senja (Strong)",
+                category: "Coffee",
+                price: "Rp 25.000",
+                desc: "Racikan kopi signature dengan karakter seimbang antara pahit, manis, dan aroma panggangan yang hangat.",
+                img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80"
+            },
+            {name: "White Coffe (Kopi Susu)",
+                category: "Coffee",
+                price: "Rp 18.000",
+                desc: "Kombinasi espresso lembut dan susu segar yang ringan, nyaman dinikmati kapan saja..",
+                img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Creamy Coffee",
+                category: "Coffee",
+                price: "Rp 24.000",
+                desc: "Kopi dengan tekstur susu yang lebih kental dan gurih untuk sensasi rasa yang memanjakan.",
+                img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Hazelnut Coffe",
+                category: "Coffee",
+                price: "Rp 23.000",
+                desc: "Paduan kopi aromatik dan sirup hazelnut panggang yang manis-kacang.",
+                img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Caramel Coffee",
+                category: "Coffee",
+                price: "Rp 23.000",
+                desc: "Kopi susu yang diperkaya saus karamel manis dengan sentuhan aftertaste yang lembut.",
+                img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Salted Caramel Coffee",
+                category: "Coffee",
+                price: "Rp 26.000",
+                desc: "Keseimbangan kopi, karamel manis, dan sedikit garam laut yang memberi rasa gurih-manis kompleks.",
+                img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Caramel Macchiato",
+                category: "Coffee",
+                price: "Rp 26.000",
+                desc: "Lapisan susu hangat dan espresso yang ditutup drizzle karamel beraroma kuat.",
+                img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Cappucino",
+                category: "Coffee",
+                price: "Rp 23.000",
+                desc: "Espresso pekat dengan susu steamed dan busa tebal yang klasik serta berimbang.",
+                img:"https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Mochachino",
+                category: "Coffee",
+                price: "Rp 24.000",
+                desc: "Perpaduan espresso, cokelat kaya rasa, dan susu lembut yang manis-pahit..",
+                img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Milo Coffee",
+                category: "Coffee",
+                price: "Rp 25.000",
+                desc: "Sensasi kopi berpadu kelezatan malt cokelat Milo yang nostalgic dan mengenyangkan.",
+                img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Tiramisu Coffee",
+                category: "Coffee",
+                price: "Rp 27.000",
+                desc: "Kopi dengan nuansa krim mascarpone, kakao, dan manis lembut ala dessert Italia.",
+                img:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Pandan Coffee",
+                category: "Coffee",
+                price: "Rp 24.000",
+                desc: "Kopi susu dengan aroma daun pandan harum yang khas dan menyegarkan.",
+                img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Butterscotch Coffee",
+                category: "Coffee",
+                price: "Rp 27.000",
+                desc: " Paduan kopi creamy dan rasa butterscotch manis-gurih menyerupai permen mentega.",
+                img: "https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Americano",
+                category: "Black Series",
+                price: "Rp 20.000",
+                desc: "Ekstraksi espresso pekat yang diencerkan dengan air untuk rasa kopi bersih dan bold.",
+                img: "https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Americano Peach",
+                category: "Black Series",
+                price: "Rp 24.000",
+                desc: "Kesegaran Americano yang dipadukan dengan aroma serta manis buah persik yang ringan.",
+                img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Bericano",
+                category: "Black Series",
+                price: "Rp 24.000",
+                desc: "Racikan kopi dengan sentuhan buah beri yang segar dan keasaman yang hidup.",
+                img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Matcha Latte",
+                category: "Beverages",
+                price: "Rp 26.000",
+                desc: "Teh hijau matcha yang earthy dan lembut berpadu dengan susu creamy.",
+                img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Vanilla",
+                category: "Beverages",
+                price: "Rp 23.000",
+                desc: "Minuman susu hangat atau dingin dengan aroma vanila manis yang menenangkan.",
+                img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Chocolate",
+                category: "Beverages",
+                price: "Rp 24.000",
+                desc: "Cokelat hitam pekat berkualitas tinggi dengan rasa manis yang pas dan tekstur lembut.",
+                img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Taro",
+                category: "Beverages",
+                price: "Rp 23.000",
+                desc: "Minuman ungu lembut bercita rasa talas manis dengan aftertaste gurih.",
+                img: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Red Velvet",
+                category: "Beverages",
+                price: "Rp 24.000",
+                desc: "Perpaduan rasa kue red velvet yang manis, sedikit kakao, dan susu yang creamy.",
+                img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Milo",
+                category: "Beverages",
+                price: "Rp 22.000",
+                desc: "Minuman malt cokelat klasik yang gurih-manis dan mengenyangkan.",
+                img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lemon Tea",
+                category: "Tea",
+                price: "Rp 22.000",
+                desc: "Teh seduh yang dipadukan dengan perasan lemon segar dan seimbang.",
+                img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Roasted Milk Tea",
+                category: "Tea",
+                price: "Rp 24.000",
+                desc: "Teh panggang beraroma smoky yang berpadu dengan susu lembut.",
+                img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Thaitea",
+                category: "Tea",
+                price: "Rp 22.000",
+                desc: "Teh khas Thailand yang manis, pekat, dan creamy dengan rempah ringan.",
+                img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Greentea",
+                category: "Tea",
+                price: "Rp 22.000",
+                desc: "Teh hijau yang segar dengan sentuhan astringent alami yang ringan.",
+                img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Strawberry Tea",
+                category: "Tea",
+                price: "Rp 24.000",
+                desc: "Teh dingin dengan rasa stroberi manis-asam yang menyegarkan.",
+                img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lychee Tea",
+                category: "Tea",
+                price: "Rp 24.000",
+                desc: "Teh ringan beraroma buah leci manis yang menenangkan.",
+                img: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Peach Tea",
+                category: "Tea",
+                price: "Rp 23.000",
+                desc: "Teh ringan beraroma buah persik manis yang menenangkan.",
+                img: "https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Happy Soda",
+                category: "Mocktail",
+                price: "Rp 27.000",
+                desc: "Minuman soda warna-warni yang manis, ceria, dan menyegarkan.",
+                img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lychee Squash",
+                category: "Mocktail",
+                price: "Rp 27.000",
+                desc: "Soda dingin dengan rasa leci harum yang manis dan ringan.",
+                img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lemon Sparkling",
+                category: "Mocktail",
+                price: "Rp 27.000",
+                desc: "Perpaduan perasan lemon segar dan soda berbuih untuk sensasi clean.",
+                img: "https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Strawberry Squash",
+                category: "Mocktail",
+                price: "Rp 27.000",
+                desc: "Kombinasi stroberi asam-manis dan soda dingin yang menyegarkan..",
+                img: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Melon Sparkling",
+                category: "Mocktail",
+                price: "Rp 27.000",
+                desc: "Soda segar dengan aroma melon manis yang pas untuk cuaca panas.",
+                img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Choco Banana",
+                category: "Signature",
+                price: "Rp 27.000",
+                desc: "Paduan cokelat manis dan pisang lembut yang creamy serta mengenyangkan.",
+                img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Choco Hazelnut",
+                category: "Signature",
+                price: "Rp 27.000",
+                desc: "Kombinasi cokelat kaya rasa dan hazelnut gurih ala selai kacang.",
+                img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Choco Caramel",
+                category: "Signature",
+                price: "Rp 27.000",
+                desc: "Cokelat lembut yang dipadukan dengan saus karamel manis-legit.",
+                img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lemon Yakult",
+                category: "Signature",
+                price: "Rp 27.000",
+                desc: "Kesegaran lemon dan asam-manis probiotik Yakult yang ringan.",
+                img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Lychee Yakult",
+                category: "Signature",
+                price: "Rp 27.000",
+                desc: "Perpaduan harum leci dan rasa segar Yakult yang manis-asam.",
+                img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Nasi Goreng Senja",
+                category: "Main Course and Snack",
+                price: "Rp 30.000",
+                desc: "Nasi goreng racikan khas dengan bumbu gurih-harum yang pas untuk makan utama.",
+                img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Nasi Goreng Beef",
+                category: "Main Course and Snack",
+                price: "Rp 33.000",
+                desc: "Porsi nasi goreng lebih banyak dengan bumbu gurih yang mengenyangkan.",
+                img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Indomie Biasa",
+                category: "Main Course and Snack",
+                price: "Rp 13.000",
+                desc: "Mi instan rebus atau goreng klasik dengan bumbu gurih yang familiar.",
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Indomie telur",
+                category: "Main Course and Snack",
+                price: "Rp 17.000",
+                desc: "Indomie hangat yang diperkaya telur untuk tekstur lebih gurih dan berisi.",
+                img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Indomie Sosis/Bakso",
+                category: "Main Course and Snack",
+                price: "Rp 17.000",
+                desc: "Indomie dengan tambahan irisan sosis atau bakso yang makin mengenyangkan.",
+                img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Indomie Komplit",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Sajian Indomie porsi lengkap dengan isian lebih beragam dan gurih.",
+                img: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Ricebowl Sambal Matah",
+                category: "Main Course and Snack",
+                price: "Rp 27.000",
+                desc: "Nasi hangat dengan lauk gurih dan sambal matah segar beraroma serai serta jeruk.",
+                img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Ricebowl Barbeque",
+                category: "Main Course and Snack",
+                price: "Rp 27.000",
+                desc: "Nasi hangat dengan lauk bersaus BBQ manis-gurih dan sedikit smoky.",
+                img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Ricebowl Blackpaper",
+                category: "Main Course and Snack",
+                price: "Rp 27.000",
+                desc: "Nasi hangat dengan lauk tumis saus lada hitam yang pedas-hangat.",
+                img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Ricebowl Beef Teriyaki",
+                category: "Main Course and Snack",
+                price: "Rp 27.000",
+                desc: "Nasi hangat dengan irisan daging sapi bersaus teriyaki manis-gurih.",
+                img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Friench Fries Ori",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Kentang goreng renyah berbumbu garam klasik yang simpel.",
+                img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Friench Fries Flavour (BBQ, Cheese, Jagung Bakar)",
+                category: "Main Course and Snack",
+                price: "Rp 25.000",
+                desc: "Kentang goreng renyah dengan taburan bumbu pilihan yang gurih-beraroma.",
+                img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "mix Plater",
+                category: "Main Course and Snacks",
+                price: "Rp 30.000",
+                desc: "Paket camilan campuran untuk berbagi dengan variasi rasa dan tekstur.",
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Pisang Goreng Ori (Sambal)",
+                category: "Main Course and Snack",
+                price: "Rp 20.000",
+                desc: "Pisang goreng renyah yang nikmat disantap dengan cocolan sambal pedas-gurih.",
+                img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Pisang Goreng Coklat Keju",
+                category: "Main Course and Snack",
+                price: "Rp 24.000",
+                desc: "Pisang goreng hangat dengan topping cokelat leleh dan parutan keju gurih.",
+                img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Ubi Goreng",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Potongan ubi yang digoreng renyah di luar dengan manis alami di dalam.",
+                img: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Tahu Bakso",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Tahu berisi adonan bakso gurih yang digoreng hingga padat dan nikmat.",
+                img: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Roti Bakar Coklat",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Roti panggang renyah dengan isian selai atau meses cokelat manis.",
+                img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Roti Bakar Keju",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Roti panggang gurih dengan isian keju yang melimpah.",
+                img:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                name: "Roti Bakar Coklat Keju",
+                category: "Main Course and Snack",
+                price: "Rp 22.000",
+                desc: "Perpaduan roti panggang manis cokelat dan gurih keju yang seimbang.",
+                img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        const menuGrid = document.getElementById('menu-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderMenu(category = 'Coffee') {
+  const filtered = menuData.filter(item => item.category === category);
+  
+            menuGrid.innerHTML = filtered.map(item => `
+                <article class="bg-cream/60 rounded-3xl overflow-hidden border border-beige/60 hover:border-senja/40 shadow-sm hover:shadow-xl transition-all duration-500 group flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img 
+                            src="${item.img}" 
+                            onerror="this.src='https://placehold.co/600x450/EADBC8/3E2723?text=${encodeURIComponent(item.name)}'"
+                            alt="${item.name}" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coffee-dark/80 backdrop-blur-sm text-cream text-[11px] font-medium tracking-wide">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-coffee-dark group-hover:text-senja transition-colors">${item.name}</h3>
+                            <span class="font-semibold text-senja shrink-0">${item.price}</span>
+                        </div>
+                        <p class="text-sm text-coffee-muted leading-relaxed">${item.desc}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.dataset.category);
+            });
+        });
+
+        renderMenu();
+
+        // ---------------------------------------------------------
+        // 2. DATA GALERI & LIGHTBOX
+        // ---------------------------------------------------------
+        const galleryData = [
+            {
+                src: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85",
+                caption: "Interior hangat bernuansa kayu dan pencahayaan lembut"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85",
+                caption: "Sajian kopi artisan dengan latte art presisi"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=85",
+                caption: "Suasana sore menjelang malam yang penuh ketenangan"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85",
+                caption: "Sudut favorit untuk bekerja maupun berbincang santai"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85",
+                caption: "Ekstraksi espresso terbaik dari biji kopi Nusantara"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=85",
+                caption: "Ruang berkumpul hangat bersama sahabat dan komunitas"
+            }
+        ];
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        let currentLightboxIndex = 0;
+
+        galleryGrid.innerHTML = galleryData.map((img, idx) => `
+            <div onclick="openLightbox(${idx})" class="relative group rounded-2xl overflow-hidden cursor-pointer aspect-[4/3] shadow-md">
+                <img 
+                    src="${img.src}" 
+                    onerror="this.src='https://placehold.co/600x450/3E2723/FAF6F0?text=Galeri+Roemah+Senja'"
+                    alt="${img.caption}" 
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/85 via-coffee-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                    <div class="transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-white text-sm font-medium">${img.caption}</p>
+                        <span class="inline-flex items-center gap-1 text-xs text-senja-light mt-1">
+                            Perbesar Foto
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightbox();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            lightboxImg.src = galleryData[currentLightboxIndex].src;
+            lightboxCaption.textContent = galleryData[currentLightboxIndex].caption;
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex - 1 + galleryData.length) % galleryData.length;
+            updateLightbox();
+        });
+        document.getElementById('lightbox-next').addEventListener('click', () => {
+            currentLightboxIndex = (currentLightboxIndex + 1) % galleryData.length;
+            updateLightbox();
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // ---------------------------------------------------------
+        // 3. TESTIMONIAL SLIDER (Auto & Manual)
+        // ---------------------------------------------------------
+        const testimonials = [
+            {
+                name: "Cece Abel",
+                role: "Pecinta Kopi",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+                quote: "Roemah Senja benar-benar tempat pelarian favorit saya setiap sore. Kopi Susu Senja-nya creamy dan seimbang, ditambah pencahayaan ruangan yang bikin betah bekerja berjam-jam."
+            },
+            {
+                name: "Muti Muehehehe",
+                role: "Creative Director",
+                avatar: "c:/Project/images/kamuti.jpg.png",
+                quote: "Ambience-nya sangat hangat dan elegan tanpa terasa kaku. Barista di sini juga ramah sekali menjelaskan karakter biji manual brew yang mereka sajikan. Sangat direkomendasikan!"
+            },
+            {
+                name: "Kadin",
+                role: "Mahasiswi",
+                avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80",
+                quote: "Sudah puluhan kali datang ke sini untuk menulis. Butter croissant hangat dipadu V60 Gayo Wine saat matahari mulai terbenam adalah kombinasi terbaik di kota ini."
+            }
+        ];
+
+        let activeTesti = 0;
+        const testiContainer = document.getElementById('testimonial-container');
+        const testiDots = document.getElementById('testimonial-dots');
+
+        function renderTestimonial(index) {
+            const t = testimonials[index];
+            testiContainer.style.opacity = '0';
+            setTimeout(() => {
+                testiContainer.innerHTML = `
+                    <div class="flex items-center gap-1 text-senja mb-5">
+                        ${'★'.repeat(5)}
+                    </div>
+                    <p class="font-serif italic text-xl md:text-2xl text-coffee-dark leading-relaxed max-w-2xl mb-8">
+                        "${t.quote}"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img 
+                            src="${t.avatar}" 
+                            onerror="this.src='https://placehold.co/100x100/3E2723/FAF6F0?text=${t.name.charAt(0)}'"
+                            alt="${t.name}" 
+                            class="w-14 h-14 rounded-full object-cover border-2 border-senja/40 shadow-sm"
+                        >
+                        <div class="text-left">
+                            <h4 class="font-bold text-coffee-dark">${t.name}</h4>
+                            <p class="text-xs text-coffee-muted">${t.role}</p>
+                        </div>
+                    </div>
+                `;
+                testiContainer.style.opacity = '1';
+            }, 180);
+
+            testiDots.innerHTML = testimonials.map((_, i) => `
+                <button onclick="goToTesti(${i})" aria-label="Testimoni ${i + 1}" class="h-2.5 rounded-full transition-all duration-300 ${i === index ? 'w-8 bg-senja' : 'w-2.5 bg-beige hover:bg-coffee-muted'}"></button>
+            `).join('');
+        }
+
+        function goToTesti(index) {
+            activeTesti = index;
+            renderTestimonial(activeTesti);
+        }
+
+        document.getElementById('prev-testimonial').addEventListener('click', () => {
+            activeTesti = (activeTesti - 1 + testimonials.length) % testimonials.length;
+            renderTestimonial(activeTesti);
+        });
+        document.getElementById('next-testimonial').addEventListener('click', () => {
+            activeTesti = (activeTesti + 1) % testimonials.length;
+            renderTestimonial(activeTesti);
+        });
+
+        renderTestimonial(0);
+        setInterval(() => {
+            activeTesti = (activeTesti + 1) % testimonials.length;
+            renderTestimonial(activeTesti);
+        }, 6500);
+
+        // ---------------------------------------------------------
+        // 4. NAVBAR SCROLL EFFECT & MOBILE MENU
+        // ---------------------------------------------------------
+        const navbar = document.getElementById('navbar');
+        const navBrand = document.getElementById('nav-brand');
+        const navSub = document.getElementById('nav-sub');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'py-3.5');
+                navbar.classList.remove('py-5');
+                navBrand.classList.replace('text-white', 'text-coffee-dark');
+                navSub.classList.replace('text-beige/90', 'text-coffee-muted');
+                navLinks.forEach(l => l.classList.replace('text-white/90', 'text-coffee-dark'));
+                mobileBtn.classList.replace('text-white', 'text-coffee-dark');
+            } else {
+                navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'py-3.5');
+                navbar.classList.add('py-5');
+                navBrand.classList.replace('text-coffee-dark', 'text-white');
+                navSub.classList.replace('text-coffee-muted', 'text-beige/90');
+                navLinks.forEach(l => l.classList.replace('text-coffee-dark', 'text-white/90'));
+                mobileBtn.classList.replace('text-coffee-dark', 'text-white');
+            }
+        });
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ---------------------------------------------------------
+        // 5. SCROLL REVEAL (Intersection Observer)
+        // ---------------------------------------------------------
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ---------------------------------------------------------
+        // 6. CONTACT FORM & TOAST NOTIFICATION
+        // ---------------------------------------------------------
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toastMsg.textContent = "Terima kasih! Pesan Anda telah kami terima. Tim Roemah Senja akan segera menghubungi Anda.";
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            contactForm.reset();
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        });
+        const WA_ADMIN = "6281977606225";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nama = document.getElementById("contact-name")?.value.trim() || "-";
+    const kontak = document.getElementById("contact-phone")?.value.trim() || "-";
+    const pesan = document.getElementById("contact-message")?.value.trim() || "-";
+
+    const teks =
+      `Halo Roemah Senja Coffee, ada pesan/reservasi baru:\n` +
+      `• Nama: ${nama}\n` +
+      `• Kontak: ${kontak}\n` +
+      `• Pesan/Kebutuhan: ${pesan}`;
+
+    const url = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(teks)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+});
+    </script>
+    
+</body>
+</html>
