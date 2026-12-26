@@ -1346,69 +1346,33 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(url, "_blank", "noopener,noreferrer");
   });
 });
-   <!-- Custom Cursor Kilat + Hover Zoom/Highlight (Oranye Gelap Tua) -->
-<style>
-  #custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 30px;
-    height: 30px;
-    border: 2px solid #9a3412;
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-    box-shadow: 0 0 20px 7px rgba(154, 52, 18, 0.45), inset 0 0 10px rgba(154, 52, 18, 0.25);
-    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-  }
+   <script>
+  (function () {
+    const cursor = document.getElementById('custom-cursor');
+    if (!cursor) return;
 
-  /* Saat kursor menyentuh link / tombol di navbar atau halaman */
-  #custom-cursor.is-hover {
-    width: 52px;
-    height: 52px;
-    border-color: #c2410c;
-    background: rgba(194, 65, 12, 0.12);
-    box-shadow: 0 0 26px 10px rgba(194, 65, 12, 0.45), inset 0 0 14px rgba(194, 65, 12, 0.25);
-  }
+    const targetSelector = 'a, button, [role="button"]';
+    let activeTarget = null;
 
-  /* Efek zoom & warna halus pada teks link/tombol yang di-hover */
-  a,
-  button,
-  nav a {
-    transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
-  }
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
 
-  .cursor-text-zoom {
-    display: inline-block;
-    transform: scale(1.08);
-    color: #c2410c !important;
-    text-shadow: 0 0 14px rgba(194, 65, 12, 0.45);
-  }
-</style>
-
-<div id="custom-cursor"></div>
-
-<script>
-  const cursor = document.getElementById('custom-cursor');
-  const hoverTargets = document.querySelectorAll('a, button, [role="button"]');
-
-  document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-
-  hoverTargets.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      cursor.classList.add('is-hover');
-      el.classList.add('cursor-text-zoom');
+      const nextTarget = e.target.closest ? e.target.closest(targetSelector) : null;
+      if (nextTarget !== activeTarget) {
+        if (activeTarget) {
+          activeTarget.classList.remove('cursor-text-zoom');
+        }
+        activeTarget = nextTarget;
+        if (activeTarget) {
+          cursor.classList.add('is-hover');
+          activeTarget.classList.add('cursor-text-zoom');
+        } else {
+          cursor.classList.remove('is-hover');
+        }
+      }
     });
-
-    el.addEventListener('mouseleave', () => {
-      cursor.classList.remove('is-hover');
-      el.classList.remove('cursor-text-zoom');
-    });
-  });
+  })();
 </script>
 </body>
 </html>
