@@ -1347,6 +1347,79 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
     </script>
-    
+    <!-- Custom Cursor Kilat + Efek Gelembung -->
+<style>
+  /* Lingkaran kursor kilat */
+  #custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #84cc16; /* Warna hijau kilat / neon lime */
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    box-shadow: 0 0 18px 6px rgba(132, 204, 22, 0.35), inset 0 0 10px rgba(132, 204, 22, 0.2);
+    transition: width 0.2s, height 0.2s, border-color 0.2s;
+  }
+
+  /* Efek gelembung saat kursor bergerak */
+  .cursor-bubble {
+    position: fixed;
+    border-radius: 50%;
+    border: 1.5px solid rgba(132, 204, 22, 0.8);
+    background: rgba(132, 204, 22, 0.12);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: bubbleFade 0.8s ease-out forwards;
+  }
+
+  @keyframes bubbleFade {
+    0% {
+      opacity: 0.9;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -120%) scale(1.8);
+    }
+  }
+</style>
+
+<div id="custom-cursor"></div>
+
+<script>
+  const cursor = document.getElementById('custom-cursor');
+  let lastBubbleTime = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    // Gerakkan kursor kilat mengikuti mouse
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    // Buat efek gelembung dengan jeda biar ringan
+    const now = Date.now();
+    if (now - lastBubbleTime > 45) {
+      lastBubbleTime = now;
+      const bubble = document.createElement('div');
+      bubble.className = 'cursor-bubble';
+      
+      const size = Math.random() * 14 + 8; // ukuran acak 8px - 22px
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.left = (e.clientX + (Math.random() * 10 - 5)) + 'px';
+      bubble.style.top = (e.clientY + (Math.random() * 10 - 5)) + 'px';
+
+      document.body.appendChild(bubble);
+
+      setTimeout(() => {
+        bubble.remove();
+      }, 800);
+    }
+  });
+</script>
 </body>
 </html>
