@@ -1386,36 +1386,5 @@ document.addEventListener("DOMContentLoaded", () => {
     text-shadow: 0 0 14px rgba(194, 65, 12, 0.45);
   }
 </style>
-
-<div id="custom-cursor"></div>
-
-<script>
-  (function () {
-    const cursor = document.getElementById('custom-cursor');
-    if (!cursor) return;
-
-    const targetSelector = 'a, button, [role="button"]';
-    let activeTarget = null;
-
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-
-      const nextTarget = e.target.closest ? e.target.closest(targetSelector) : null;
-      if (nextTarget !== activeTarget) {
-        if (activeTarget) {
-          activeTarget.classList.remove('cursor-text-zoom');
-        }
-        activeTarget = nextTarget;
-        if (activeTarget) {
-          cursor.classList.add('is-hover');
-          activeTarget.classList.add('cursor-text-zoom');
-        } else {
-          cursor.classList.remove('is-hover');
-        }
-      }
-    });
-  })();
-</script>
 </body>
 </html>
