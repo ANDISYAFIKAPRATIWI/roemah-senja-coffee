@@ -1192,7 +1192,7 @@
             {
                 name: "Muti Muehehehe",
                 role: "Creative Director",
-                avatar: "./images/kamuti.jpg.png",
+                avatar: "c:/Project/images/kamuti.jpg.png",
                 quote: "Ambience-nya sangat hangat dan elegan tanpa terasa kaku. Barista di sini juga ramah sekali menjelaskan karakter biji manual brew yang mereka sajikan. Sangat direkomendasikan!"
             },
             {
@@ -1221,6 +1221,7 @@
                     <div class="flex items-center gap-4">
                         <img 
                             src="${t.avatar}" 
+                            onerror="this.src='https://placehold.co/100x100/3E2723/FAF6F0?text=${t.name.charAt(0)}'"
                             alt="${t.name}" 
                             class="w-14 h-14 rounded-full object-cover border-2 border-senja/40 shadow-sm"
                         >
